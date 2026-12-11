@@ -34,8 +34,8 @@ export async function Footer() {
             <Link href="/galeri"><Icon name="image"/>Galeri</Link>
             <Link href="/kontak"><Icon name="map-pin"/>Kontak</Link>
             {social.facebook&&<a href={social.facebook} target="_blank" rel="noreferrer"><Icon name="arrow-right"/>Facebook</a>}
-            {social.instagram&&<a href={social.instagram} target="_blank" rel="noreferrer"><Icon name="arrow-right"/>Instagram</a>}
-            {social.youtube&&<a href={social.youtube} target="_blank" rel="noreferrer"><Icon name="arrow-right"/>YouTube</a>}
+            {social.instagram&&<a href={social.instagram} target="_blank" rel="noreferrer" aria-label="Instagram sekolah"><Icon name="instagram"/>Instagram</a>}
+            {social.youtube&&<a href={social.youtube} target="_blank" rel="noreferrer" aria-label="YouTube sekolah"><Icon name="youtube"/>YouTube</a>}
           </nav>
         </div>
         <div className="footer-contact">

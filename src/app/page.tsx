@@ -26,10 +26,10 @@ export default async function HomePage() {
     { data: profile },
     { data: facilities },
     { data: programs },
+    { data: extracurriculars },
     { data: settings },
     { data: announcements },
     { data: events },
-    { count: publishedNewsCount },
     { count: publishedFacilitiesCount },
     { count: publishedProgramsCount },
     { count: approvedStaffCount },
@@ -58,6 +58,11 @@ export default async function HomePage() {
       .order("sort_order")
       .limit(3),
     supabase
+      .from("extracurriculars")
+      .select("id,name,description,image_url")
+      .eq("status", "published")
+      .order("sort_order"),
+    supabase
       .from("settings")
       .select("value")
       .eq("key", "website")
@@ -75,10 +80,6 @@ export default async function HomePage() {
       .gte("starts_at", new Date().toISOString())
       .order("starts_at")
       .limit(3),
-    supabase
-      .from("news")
-      .select("id", { count: "exact", head: true })
-      .eq("status", "published"),
     supabase
       .from("facilities")
       .select("id", { count: "exact", head: true })
@@ -100,6 +101,13 @@ export default async function HomePage() {
   const heroHeadline =
     websiteSettings.hero_headline ||
     "Membentuk Generasi Cerdas, Berkarakter, dan Kreatif";
+  const studentCountValue = websiteSettings.student_count;
+  const studentCount = Number(studentCountValue);
+  const hasStudentCount =
+    typeof studentCountValue === "string" &&
+    studentCountValue.trim() !== "" &&
+    Number.isInteger(studentCount) &&
+    studentCount >= 0;
 
   return (
     <>
@@ -117,9 +125,7 @@ export default async function HomePage() {
           </div>
           <div className="container hero-grid">
             <div className="hero-copy">
-              <span className="eyebrow">
-                {schoolName}
-              </span>
+              <span className="eyebrow">{schoolName}</span>
               <h1>{highlightHeroWords(heroHeadline)}</h1>
               <p>
                 {websiteSettings.hero_description ||
@@ -142,24 +148,42 @@ export default async function HomePage() {
           <div className="container">
             <div className="school-stats-card">
               <article className="school-stat">
-                <span className="school-stat-icon"><Icon name="book" /></span>
-                <span className="school-stat-value">{publishedProgramsCount ?? 0}</span>
+                <span className="school-stat-icon">
+                  <Icon name="book" />
+                </span>
+                <span className="school-stat-value">
+                  {publishedProgramsCount ?? 0}
+                </span>
                 <span className="school-stat-label">Program Pendidikan</span>
               </article>
               <article className="school-stat">
-                <span className="school-stat-icon"><Icon name="building" /></span>
-                <span className="school-stat-value">{publishedFacilitiesCount ?? 0}</span>
+                <span className="school-stat-icon">
+                  <Icon name="building" />
+                </span>
+                <span className="school-stat-value">
+                  {publishedFacilitiesCount ?? 0}
+                </span>
                 <span className="school-stat-label">Fasilitas Sekolah</span>
               </article>
               <article className="school-stat">
-                <span className="school-stat-icon"><Icon name="users" /></span>
-                <span className="school-stat-value">{approvedStaffCount ?? 0}</span>
+                <span className="school-stat-icon">
+                  <Icon name="users" />
+                </span>
+                <span className="school-stat-value">
+                  ±{(approvedStaffCount ?? 0).toLocaleString("id-ID")}
+                </span>
                 <span className="school-stat-label">Guru & Tendik</span>
               </article>
               <article className="school-stat">
-                <span className="school-stat-icon"><Icon name="megaphone" /></span>
-                <span className="school-stat-value">{publishedNewsCount ?? 0}</span>
-                <span className="school-stat-label">Berita Sekolah</span>
+                <span className="school-stat-icon">
+                  <Icon name="users" />
+                </span>
+                <span className="school-stat-value">
+                  {hasStudentCount
+                    ? `±${studentCount.toLocaleString("id-ID")}`
+                    : "—"}
+                </span>
+                <span className="school-stat-label">Jumlah Siswa</span>
               </article>
             </div>
           </div>
@@ -350,7 +374,10 @@ export default async function HomePage() {
                       {program.image_url ? (
                         <img src={program.image_url} alt={program.name} />
                       ) : (
-                        <div className="program-image-placeholder" aria-hidden="true">
+                        <div
+                          className="program-image-placeholder"
+                          aria-hidden="true"
+                        >
                           <Icon name="book" />
                         </div>
                       )}
@@ -375,11 +402,61 @@ export default async function HomePage() {
           </div>
         </section>
 
+        <section className="section extracurriculars-section">
+          <div className="container">
+            <div className="section-heading split-heading">
+              <div>
+                <span className="section-number">04</span>
+                <span className="section-label">Pengembangan Minat</span>
+                <h2>Ekstrakurikuler</h2>
+              </div>
+            </div>
+            <div className="program-grid">
+              {extracurriculars?.length ? (
+                extracurriculars.map((activity) => (
+                  <article className="program-card" key={activity.id}>
+                    <div className="program-media">
+                      {activity.image_url ? (
+                        <img
+                          src={activity.image_url}
+                          alt={activity.name}
+                        />
+                      ) : (
+                        <div
+                          className="program-image-placeholder"
+                          aria-hidden="true"
+                        >
+                          <Icon name="sparkles" />
+                        </div>
+                      )}
+                      <span className="program-category">Ekstrakurikuler</span>
+                    </div>
+                    <div className="program-body">
+                      <h3>{activity.name}</h3>
+                      {activity.description && (
+                        <p className="program-excerpt">
+                          {activity.description}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))
+              ) : (
+                <div className="status-note">
+                  <Icon name="sparkles" />
+                  Informasi ekstrakurikuler akan ditampilkan setelah diterbitkan
+                  oleh admin.
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
         <section className="section news-section" id="berita">
           <div className="container">
             <div className="section-heading split-heading">
               <div>
-                <span className="section-number">03</span>
+                <span className="section-number">05</span>
                 <span className="section-label">Berita & Kegiatan</span>
                 <h2>Kabar Terbaru Sekolah</h2>
               </div>

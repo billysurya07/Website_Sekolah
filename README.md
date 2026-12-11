@@ -34,4 +34,9 @@ Unggah gambar dari komputer melalui modul berita, galeri, fasilitas, program, gu
 
 Foto banner tiap halaman publik dapat diatur melalui **Dashboard Admin → Foto Hero Halaman**. Pilih menu halaman, unggah foto lokal, lalu simpan.
 
+Konten ekstrakurikuler dapat dikelola melalui **Dashboard Admin → Ekstrakurikuler**. Perkiraan jumlah siswa di beranda diatur melalui **Dashboard Admin → Pengaturan → Perkiraan Jumlah Siswa**.
+Untuk database yang sudah menggunakan skema awal, jalankan [migration ekstrakurikuler](supabase/migrations/202612110001_add_extracurriculars.sql) di Supabase SQL Editor.
+
+Mode gelap dapat diaktifkan melalui tombol tema di header atau dashboard admin. Pilihan tema tersimpan di browser, dan kunjungan pertama mengikuti preferensi tampilan perangkat.
+
 Beranda menerapkan parallax ringan, reveal/scrollytelling, indikator progres scroll, smooth scrolling, dan hover transition. Animasi otomatis dikurangi saat perangkat menggunakan preferensi `prefers-reduced-motion`.

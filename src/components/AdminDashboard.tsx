@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "../lib/supabase/browser";
 import { LocalImageField } from "./LocalImageField";
+import { ThemeToggle } from "./ThemeToggle";
 
 type Row = Record<string, unknown> & { id: number };
 type AlbumOption = { id: number; title: string };
@@ -93,6 +94,17 @@ const moduleConfig: Record<string, {
     table: "programs",
     fields: [
       {name:"name",label:"Nama Program"},
+      {name:"description",label:"Deskripsi",type:"textarea"},
+      {name:"image_url",label:"Gambar",type:"image"},
+      {name:"sort_order",label:"Urutan",type:"number"},
+      {name:"status",label:"Status",type:"select",options:["draft","published"]},
+    ],
+  },
+  ekstrakurikuler: {
+    title: "Ekstrakurikuler",
+    table: "extracurriculars",
+    fields: [
+      {name:"name",label:"Nama Ekstrakurikuler"},
       {name:"description",label:"Deskripsi",type:"textarea"},
       {name:"image_url",label:"Gambar",type:"image"},
       {name:"sort_order",label:"Urutan",type:"number"},
@@ -195,7 +207,7 @@ export function AdminDashboard() {
 
   const menu = [
     ["ringkasan","Ringkasan"],["berita","Berita"],["pengumuman","Pengumuman"],["agenda","Agenda"],
-    ["galeri","Album Galeri"],["profil","Profil Sekolah"],["fasilitas","Fasilitas"],["program","Program"],
+    ["galeri","Album Galeri"],["profil","Profil Sekolah"],["fasilitas","Fasilitas"],["program","Program"],["ekstrakurikuler","Ekstrakurikuler"],
     ["guru","Guru & Tendik"],["foto","Foto dalam Album"],["kategori","Kategori Berita"],["ppdb","SPMB"],["halaman","Halaman"],["hero","Foto Hero Halaman"],["akun","Akun Admin"],["pengaturan","Pengaturan"],
   ] as const;
 
@@ -209,11 +221,11 @@ export function AdminDashboard() {
         </nav>
         <p className="admin-nav-caption">MANAJEMEN KONTEN</p>
         <nav aria-label="Manajemen konten">
-          {menu.slice(1,10).map(([id,label]) => <button type="button" className={active===id?"active":""} key={id} onClick={()=>setActive(id)}><span className="admin-nav-icon">{id==="berita"?"▤":id==="galeri"||id==="foto"?"▧":id==="agenda"?"◷":"◇"}</span>{label}</button>)}
+          {menu.slice(1,11).map(([id,label]) => <button type="button" className={active===id?"active":""} key={id} onClick={()=>setActive(id)}><span className="admin-nav-icon">{id==="berita"?"▤":id==="galeri"||id==="foto"?"▧":id==="agenda"?"◷":"◇"}</span>{label}</button>)}
         </nav>
         <p className="admin-nav-caption">PENGATURAN</p>
         <nav aria-label="Pengaturan">
-          {menu.slice(10).map(([id,label]) => <button type="button" className={active===id?"active":""} key={id} onClick={()=>setActive(id)}><span className="admin-nav-icon">⚙</span>{label}</button>)}
+          {menu.slice(11).map(([id,label]) => <button type="button" className={active===id?"active":""} key={id} onClick={()=>setActive(id)}><span className="admin-nav-icon">⚙</span>{label}</button>)}
           <button type="button" onClick={logout}><span className="admin-nav-icon">↪</span>Keluar</button>
         </nav>
         <div className="admin-user"><span>{(role.split(" ")[0]||"A").slice(0,1).toUpperCase()}</span><div><strong>{role.split(" — ")[0]||"Administrator"}</strong><small>{role.split(" — ")[1]||"Admin"}</small></div></div>
@@ -221,13 +233,13 @@ export function AdminDashboard() {
       <section className="dashboard-main">
         <header className="dashboard-topbar">
           <label className="admin-search"><span>⌕</span><input aria-label="Cari menu dashboard" placeholder="Cari menu..." onChange={(event)=>{const found=menu.find(([,label])=>label.toLowerCase().includes(event.target.value.toLowerCase()));if(found&&event.target.value)setActive(found[0]);}}/></label>
-          <div className="admin-top-actions"><Link className="button button-primary" href="/" title="Buka website">Lihat Website ↗</Link><span className="admin-avatar">{(role.split(" ")[0]||"A").slice(0,1).toUpperCase()}</span></div>
+          <div className="admin-top-actions"><ThemeToggle/><Link className="button button-primary" href="/" title="Buka website">Lihat Website ↗</Link><span className="admin-avatar">{(role.split(" ")[0]||"A").slice(0,1).toUpperCase()}</span></div>
         </header>
         <div className="dashboard-content">
           <div key={active} className="admin-panel-transition">
             {active === "ringkasan" && <Summary counts={counts} activity={activity} role={role} />}
             {active === "berita" && <NewsManager supabase={supabase} />}
-            {["pengumuman","agenda","galeri","foto","kategori","fasilitas","program","guru","halaman"].includes(active) && (
+            {["pengumuman","agenda","galeri","foto","kategori","fasilitas","program","ekstrakurikuler","guru","halaman"].includes(active) && (
               <GenericManager supabase={supabase} config={moduleConfig[active]} />
             )}
             {active === "profil" && <ProfileManager supabase={supabase} />}
@@ -514,17 +526,19 @@ function SettingManager({supabase,settingKey,title}:{supabase:ReturnType<typeof 
   }
   const fields=settingKey==="ppdb"
     ? [["status","Status SPMB"],["requirements","Persyaratan"],["schedule","Jadwal"],["procedure","Alur Pendaftaran"],["announcement","Pengumuman"]]
-    : [["address","Alamat"],["phone","Telepon"],["email","Email"],["facebook","Facebook"],["instagram","Instagram"],["youtube","YouTube"],["hero_headline","Judul Hero"],["hero_description","Deskripsi Hero"],["map_latitude","Latitude Maps"],["map_longitude","Longitude Maps"]];
+    : [["address","Alamat"],["phone","Telepon"],["email","Email"],["facebook","Facebook"],["instagram","Instagram"],["youtube","YouTube"],["hero_headline","Judul Hero"],["hero_description","Deskripsi Hero"],["student_count","Perkiraan Jumlah Siswa"],["map_latitude","Latitude Maps"],["map_longitude","Longitude Maps"]];
   return (
     <div className="content-card">
       <h3>{title}</h3>
-      {settingKey==="website"&&<p className="admin-hint">Koordinat peta diisi di sini. Salin latitude dan longitude dari Google Maps untuk menampilkan peta pada halaman Kontak.</p>}
+      {settingKey==="website"&&<p className="admin-hint">Atur perkiraan jumlah siswa dan koordinat peta website di sini.</p>}
       <form key={`${settingKey}-${JSON.stringify(value)}`} className="contact-form" onSubmit={save}>
         {fields.map(([key,label])=>(
           <label key={key}>
             {label}
             {key==="status"&&settingKey==="ppdb"
               ? <select name={key} defaultValue={value[key]??"draft"}><option value="draft">Belum diumumkan</option><option value="published">Diumumkan</option></select>
+              : key==="student_count"
+                ? <input name={key} type="number" min="0" step="1" defaultValue={value[key]??""}/>
               : key==="map_latitude"||key==="map_longitude"
                 ? <input name={key} type="number" step="any" min={key==="map_latitude"?-90:-180} max={key==="map_latitude"?90:180} placeholder={key==="map_latitude"?"Contoh:  -6.12345":"Contoh: 106.12345"} defaultValue={value[key]??""}/>
                 : <textarea name={key} defaultValue={value[key]??""}/>

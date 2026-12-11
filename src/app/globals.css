@@ -613,3 +613,87 @@ html{scroll-padding-top:88px}
   .mobile-menu-links a .ui-icon:last-child{width:15px;height:15px;margin-left:auto;color:var(--muted)}
   .site-footer{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 }
+
+  .theme-toggle{--theme-toggle-pulse-ring:rgba(29,71,120,.24);display:inline-flex;min-width:40px;height:40px;align-items:center;justify-content:center;gap:7px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--navy);font:700 11px "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
+  .theme-toggle:hover{background:var(--surface);border-color:var(--blue)}
+  .theme-toggle:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .theme-toggle .ui-icon{width:17px;height:17px}
+
+  html[data-theme="dark"]{
+    color-scheme:dark;
+    --text:#e6edf7;
+    --muted:#a7b6ca;
+    --surface:#121e2e;
+    --line:#2c3d53;
+    --blue:#9bc4ff;
+  }
+  html[data-theme="dark"] body{background:#0b1421;color:var(--text)}
+  html[data-theme="dark"] .site-header{background:rgba(12,24,39,.96);border-bottom-color:#26364b}
+  html[data-theme="dark"] .site-header.is-scrolled{background:rgba(12,24,39,.84);border-bottom-color:rgba(143,171,205,.18);box-shadow:0 8px 24px rgba(0,0,0,.24)}
+  html[data-theme="dark"] .brand,html[data-theme="dark"] .main-nav a,html[data-theme="dark"] .main-nav-trigger{color:#e8f0fb}
+  html[data-theme="dark"] .main-nav a:hover,html[data-theme="dark"] .main-nav-trigger:hover,html[data-theme="dark"] .main-nav-trigger.active{color:#a8cbff}
+  html[data-theme="dark"] .nav-dropdown-panel,html[data-theme="dark"] .main-nav .nav-dropdown-panel a:hover,html[data-theme="dark"] .main-nav .nav-dropdown-panel a[aria-current="page"]{background:#17263a}
+  html[data-theme="dark"] .main-nav .nav-dropdown-panel a{color:#e3ebf7}
+  html[data-theme="dark"] .theme-toggle{--theme-toggle-pulse-ring:rgba(155,196,255,.28);border-color:#40536c;background:#17263a;color:#e5edf8}
+  html[data-theme="dark"] .theme-toggle:hover{background:#22344b;border-color:#89b5ed}
+  html[data-theme="dark"] .button-outline{border-color:#50627a;background:#19283b;color:#e5edf8}
+  html[data-theme="dark"] .button-outline:hover{background:#263a54}
+  html[data-theme="dark"] .page-hero,html[data-theme="dark"] .hero:not(.hero-home){background:linear-gradient(135deg,#142238,#101b2b);border-color:#2c3d53}
+  html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#e4edf9}
+  html[data-theme="dark"] .page-hero h1,html[data-theme="dark"] .section-heading h2,html[data-theme="dark"] .section-label,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .facility-card h3,html[data-theme="dark"] .program-body h3,html[data-theme="dark"] .news-body h3,html[data-theme="dark"] .news-body a,html[data-theme="dark"] .content-main h2,html[data-theme="dark"] .content-card h2,html[data-theme="dark"] .content-card h3,html[data-theme="dark"] .story-step h3,html[data-theme="dark"] .gallery-album>h2,html[data-theme="dark"] .about-info-card h2,html[data-theme="dark"] .staff-section>h2{color:#e4edf9}
+  html[data-theme="dark"] .page-hero p,html[data-theme="dark"] .split-heading>p,html[data-theme="dark"] .content-main p,html[data-theme="dark"] .content-main li,html[data-theme="dark"] .news-detail-excerpt,html[data-theme="dark"] .program-excerpt,html[data-theme="dark"] .academic-program-description{color:#b3c1d3}
+  html[data-theme="dark"] .news-body p{color:#b3c1d3}
+  html[data-theme="dark"] .story-section,html[data-theme="dark"] .programs-section,html[data-theme="dark"] .news-section,html[data-theme="dark"] .school-updates,html[data-theme="dark"] .page-content,html[data-theme="dark"] .homepage .story-section,html[data-theme="dark"] .homepage .programs-section,html[data-theme="dark"] .homepage .news-section,html[data-theme="dark"] .homepage .school-updates{background-color:#0e1928;background-image:radial-gradient(ellipse at 8% 12%,rgba(232,184,63,.055),transparent 30%),radial-gradient(ellipse at 92% 78%,rgba(74,126,190,.11),transparent 32%),linear-gradient(135deg,#111d2d,#0c1624)}
+  html[data-theme="dark"] .homepage .story-section:before,html[data-theme="dark"] .homepage .programs-section:before,html[data-theme="dark"] .homepage .news-section:before,html[data-theme="dark"] .homepage .school-updates:before,html[data-theme="dark"] .page-content:before{opacity:.17}
+  html[data-theme="dark"] .story-step,html[data-theme="dark"] .story-sticky,html[data-theme="dark"] .facility-card,html[data-theme="dark"] .program-card,html[data-theme="dark"] .academic-program-card,html[data-theme="dark"] .news-card,html[data-theme="dark"] .content-card,html[data-theme="dark"] .gallery-grid figure,html[data-theme="dark"] .gallery-album,html[data-theme="dark"] .person-placeholder,html[data-theme="dark"] .sidebar{border-color:#2c3d53;background:#172538;color:var(--text);box-shadow:0 10px 28px rgba(0,0,0,.2)}
+  html[data-theme="dark"] .program-card,html[data-theme="dark"] .academic-program-card{background:linear-gradient(150deg,#192a40,#142235)}
+  html[data-theme="dark"] .story-step>span,html[data-theme="dark"] .school-stat:hover{background:#27364a;color:#f0d47a}
+  html[data-theme="dark"] .school-stats-card{border-color:#33465e;background:rgba(20,33,50,.96);box-shadow:0 22px 55px rgba(0,0,0,.32)}
+  html[data-theme="dark"] .school-stat+.school-stat{border-color:#2c3d53}
+  html[data-theme="dark"] .school-stat-icon{background:rgba(232,184,63,.18);color:#e6c45f}
+  html[data-theme="dark"] .school-stat-value,html[data-theme="dark"] .school-stat-label,html[data-theme="dark"] .sidebar a,html[data-theme="dark"] .gallery-grid figcaption,html[data-theme="dark"] .contact-detail>strong{color:#e4edf9}
+  html[data-theme="dark"] .status-note{border-color:#d6ae47;background:#2c281d;color:#f0dda7}
+  html[data-theme="dark"] .expandable-label,html[data-theme="dark"] .news-back,html[data-theme="dark"] .card-read-more{color:#a8cbff}
+  html[data-theme="dark"] .contact-form label,html[data-theme="dark"] .school-identity dt{color:#d8e5f5}
+  html[data-theme="dark"] .contact-form input,html[data-theme="dark"] .contact-form textarea,html[data-theme="dark"] .contact-form select,html[data-theme="dark"] .login-card input,html[data-theme="dark"] .admin-table select,html[data-theme="dark"] .content-card select{border-color:#40536c;background:#101b2a;color:#e6edf7}
+  html[data-theme="dark"] .map-placeholder,html[data-theme="dark"] .map-embed,html[data-theme="dark"] .gallery-slide,html[data-theme="dark"] .gallery-slide img{background:#111d2d}
+  html[data-theme="dark"] .login-page{background:#0b1421}
+  html[data-theme="dark"] .login-card{background:#172538;color:var(--text);box-shadow:0 18px 48px rgba(0,0,0,.3)}
+  html[data-theme="dark"] .login-card h1{color:#e4edf9}
+  html[data-theme="dark"] .mobile-tab-bar{border-color:#2c3d53;background:rgba(14,25,40,.96);box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  html[data-theme="dark"] .mobile-tab{color:#a7b6ca}
+  html[data-theme="dark"] .mobile-tab[aria-current="page"],html[data-theme="dark"] .mobile-tab-more[aria-expanded="true"],html[data-theme="dark"] .mobile-tab-more.active{background:#22344b;color:#e5edf8}
+  html[data-theme="dark"] .mobile-menu-backdrop{background:rgba(0,0,0,.58)}
+  html[data-theme="dark"] .mobile-menu-sheet{border-color:#2c3d53;background:#172538;color:#e5edf8}
+  html[data-theme="dark"] .mobile-menu-heading{color:#e5edf8}
+  html[data-theme="dark"] .mobile-menu-heading button{background:#26374d;color:#e5edf8}
+  html[data-theme="dark"] .mobile-menu-links a{border-color:#34475f;color:#e5edf8}
+  html[data-theme="dark"] .mobile-menu-links a[aria-current="page"]{background:#22344b}
+  html[data-theme="dark"] .dashboard,html[data-theme="dark"] .dashboard-main{background:#0d1725;color:#e5edf8}
+  html[data-theme="dark"] .dashboard-sidebar,html[data-theme="dark"] .dashboard-topbar,html[data-theme="dark"] .admin-widget,html[data-theme="dark"] .dashboard-content .content-card,html[data-theme="dark"] .admin-table{border-color:#2a3a50;background:#152235;color:#e5edf8}
+  html[data-theme="dark"] .admin-brand,html[data-theme="dark"] .admin-brand strong,html[data-theme="dark"] .admin-user strong,html[data-theme="dark"] .admin-widget-heading h3,html[data-theme="dark"] .activity-list strong,html[data-theme="dark"] .content-bar-row strong,html[data-theme="dark"] .dashboard-content .content-card h3,html[data-theme="dark"] .admin-table th{color:#e5edf8}
+  html[data-theme="dark"] .admin-nav-caption,html[data-theme="dark"] .admin-user small,html[data-theme="dark"] .admin-widget-heading p,html[data-theme="dark"] .activity-list small,html[data-theme="dark"] .activity-list time,html[data-theme="dark"] .admin-empty,html[data-theme="dark"] .content-bar-row>div:first-child,html[data-theme="dark"] .dashboard-content .admin-module-description{color:#a7b6ca}
+  html[data-theme="dark"] .dashboard-sidebar nav button{color:#b4c1d2}
+  html[data-theme="dark"] .dashboard-sidebar nav button:hover,html[data-theme="dark"] .dashboard-sidebar nav button.active{background:#29344e;color:#c6b8ff}
+  html[data-theme="dark"] .admin-search{border-color:#34465e;background:#101b2a;color:#a7b6ca}
+  html[data-theme="dark"] .admin-search input{color:#e5edf8}
+  html[data-theme="dark"] .admin-table th,html[data-theme="dark"] .admin-table td{border-color:#2a3a50}
+  html[data-theme="dark"] .admin-table th{background:#1b2b40}
+  html[data-theme="dark"] .content-bar-track{background:#26364b}
+
+  @media(max-width:1000px){
+    .theme-toggle-label{display:none}
+    .theme-toggle{width:40px;padding:0}
+  }
+  @keyframes theme-toggle-pulse{
+    0%,100%{box-shadow:0 0 0 0 var(--theme-toggle-pulse-ring)}
+    50%{box-shadow:0 0 0 7px transparent;transform:scale(1.04)}
+  }
+  @media(max-width:800px){
+    .nav-wrap{gap:0}
+    .nav-wrap .brand{margin-right:12px}
+    .nav-wrap .theme-toggle{flex:0 0 40px;margin-left:auto;animation:theme-toggle-pulse 2.4s ease-in-out infinite}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .theme-toggle{animation:none}
+  }

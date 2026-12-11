@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Brand } from "./Brand";
 import { HeaderNavigation } from "./HeaderNavigation";
 import { MobileBottomNavigation } from "./MobileBottomNavigation";
+import { ThemeToggle } from "./ThemeToggle";
 import { createClient } from "../lib/supabase/server";
 
 export async function Header() {
@@ -12,6 +13,7 @@ export async function Header() {
       <div className="container nav-wrap">
         <Brand schoolName={profile?.name||"SD Negeri Pangkalan"} logoUrl={profile?.logo_url}/>
         <HeaderNavigation/>
+        <ThemeToggle/>
         <Link className="button button-primary nav-cta" href="/kontak">Hubungi Kami</Link>
       </div>
     </header>

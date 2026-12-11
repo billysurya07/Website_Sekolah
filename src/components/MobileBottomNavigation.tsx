@@ -9,13 +9,13 @@ const tabs = [
   ["/", "Beranda", "home"],
   ["/tentang-kami", "Profil", "school"],
   ["/akademik", "Akademik", "book"],
-  ["/ppdb", "SPMB", "file"],
+  ["/galeri", "Galeri", "image"],
 ] as const;
 
 const moreLinks = [
   ["/fasilitas", "Fasilitas", "building"],
   ["/berita", "Berita", "megaphone"],
-  ["/galeri", "Galeri", "image"],
+  ["/ppdb", "SPMB", "file"],
   ["/kontak", "Kontak", "map-pin"],
 ] as const;
 

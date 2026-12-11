@@ -53,7 +53,7 @@ export default async function HomePage() {
       .limit(4),
     supabase
       .from("programs")
-      .select("name,description,image_url")
+      .select("id,name,description,image_url")
       .eq("status", "published")
       .order("sort_order")
       .limit(3),
@@ -340,7 +340,12 @@ export default async function HomePage() {
             <div className="program-grid">
               {programs?.length ? (
                 programs.map((program) => (
-                  <article className="program-card" key={program.name}>
+                  <Link
+                    className="program-card"
+                    href={`/akademik#program-${program.id}`}
+                    key={program.id}
+                    aria-label={`Lihat program ${program.name} di halaman Akademik`}
+                  >
                     <div className="program-media">
                       {program.image_url ? (
                         <img src={program.image_url} alt={program.name} />
@@ -357,7 +362,7 @@ export default async function HomePage() {
                         <p className="program-excerpt">{program.description}</p>
                       )}
                     </div>
-                  </article>
+                  </Link>
                 ))
               ) : (
                 <div className="status-note">

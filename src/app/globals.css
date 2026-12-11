@@ -397,6 +397,9 @@ html{scroll-padding-top:88px}
 .homepage .school-updates{padding-block:clamp(48px,6vw,72px)}
 .program-grid{grid-template-columns:repeat(3,minmax(0,1fr));perspective:1200px;align-items:stretch}
 .program-card,.academic-program-card{position:relative;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(18,55,101,.1);border-radius:18px;background:linear-gradient(150deg,#fff,#f8faff);box-shadow:0 12px 30px rgba(18,55,101,.08);transform-style:preserve-3d;will-change:transform,box-shadow;transition:transform .42s cubic-bezier(.2,.7,.2,1),box-shadow .42s ease,border-color .3s ease}
+.program-card{color:inherit;text-decoration:none}
+.program-card:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.academic-program-card{scroll-margin-top:100px}
 .program-card:hover,.academic-program-card:hover{z-index:2;transform:translateY(-8px) rotateX(2deg) rotateY(-2deg);border-color:rgba(29,71,120,.24);box-shadow:0 24px 48px rgba(18,55,101,.17)}
 .program-media{position:relative;display:grid;place-items:center;height:clamp(190px,21vw,250px);overflow:hidden;background:linear-gradient(135deg,#123765,#397bb0)}
 .program-media>img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
@@ -411,6 +414,7 @@ html{scroll-padding-top:88px}
 .academic-program-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;perspective:1200px}
 .academic-program-card{padding:0}
 .academic-program-card .program-body{padding:22px}
+.academic-program-description{margin:0;color:#52647d;font-size:14px;line-height:1.7}
 .motion-reveal{transition:opacity .72s ease,transform .72s cubic-bezier(.2,.7,.2,1),filter .72s ease}
 .motion-reveal:not(.is-visible){filter:blur(2px)}
 .motion-reveal.is-visible{filter:blur(0)}
